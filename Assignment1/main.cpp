@@ -67,13 +67,13 @@ Eigen::Matrix4f get_projection_matrix(float eye_fov, float aspect_ratio,
     //
     // scale << 1.f / r, 0, 0, 0,
     // 0, 1.f / t, 0, 0,
-    // 0, 0, 2.f / (n - f), 0,
+    // 0, 0, -2.f / (n - f), 0,
     // 0, 0, 0, 1.f;
     // ortho = scale * translate;
 
     ortho << 1.f / r, 0, 0, 0,
     0, 1.f / t, 0, 0,
-    0, 0, 2.f / (n - f), (n + f) / (f - n),
+    0, 0, -2.f / (n - f), (n + f) / (n - f),
     0, 0, 0, 1.f;
 
     persp2ortho << n, 0, 0, 0,
