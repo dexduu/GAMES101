@@ -139,8 +139,8 @@ void rst::rasterizer::rasterize_triangle(const Triangle& t) {
     int maxY = ceil(std::max({v[0].y(), v[1].y(), v[2].y()}));
 
     // iterate through the pixel and find if the current pixel is inside the triangle
-    for (int i = minX; i < maxX; ++i) {
-        for (int j = minY; j < maxY; ++j) {
+    for (int i = minX; i <= maxX; ++i) {
+        for (int j = minY; j <= maxY; ++j) {
             int sub = 0;
             for (float sample_x  = i + 0.5f /ssaa; sample_x < i + 1; sample_x += 1.0f / ssaa) {
                 for (float sample_y  = j + 0.5f /ssaa; sample_y < j + 1; sample_y += 1.0f / ssaa) {
